@@ -39,7 +39,7 @@ http
         res.writeHead(301, { Location: '/demo/' });
         return res.end();
       }
-      let rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+      let rel = urlPath === '/' ? (fs.existsSync(path.join(root, 'index.html')) ? 'index.html' : '末日镖局_作品集.html') : urlPath.replace(/^\/+/, '');
       let file = path.resolve(root, rel);
       if (!file.startsWith(root + path.sep) && file !== root) {
         res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
