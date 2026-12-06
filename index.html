@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>末日镖局 · 作品集｜MISSION QUARTER</title>
+<meta name="description" content="《末日镖局》：2.5D 末世安保运营 RTS 个人项目作品集。28 关、628 条自动化断言、112 次构建，Cocos Creator 3.8.8，微信 / 抖音小游戏。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* ===== 基础 ===== */
+:root{
+  --bg:#0a0b09;
+  --bg-2:#0e100c;
+  --panel:#12150f;
+  --panel-2:#171a13;
+  --line:#2a2d23;
+  --line-soft:#1e2119;
+  --sand:#d9c9a5;
+  --sand-dim:#a89d84;
+  --amber:#d9a441;
+  --amber-soft:#b9862f;
+  --rust:#b5572f;
+  --teal:#5f9c8f;
+  --text:#e9e4d6;
+  --muted:#8e8979;
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(rgba(217,164,65,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(217,164,65,.022) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 75%);
+}
+::selection{background:rgba(217,164,65,.28);color:#fff}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto;position:relative;z-index:1}
+
+/* ===== 导航 ===== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:background .35s ease,border-color .35s ease,backdrop-filter .35s ease;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(10,11,9,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line-soft)}
+.nav-inner{
+  width:min(var(--max),calc(100% - 48px));margin:0 auto;
+  height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.brand-mark{
+  width:26px;height:26px;border:1px solid var(--amber);position:relative;flex:none;
+  display:grid;place-items:center;color:var(--amber);font-size:10px;
+}
+.brand-mark::after{content:"";position:absolute;inset:3px;border:1px solid rgba(217,164,65,.35)}
+.brand b{font-weight:500;color:var(--sand);letter-spacing:.1em}
+.brand span{color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:30px;font-family:var(--mono);font-size:12px;letter-spacing:.08em}
+.nav-links a{color:var(--muted);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--amber)}
+.nav-cta{
+  border:1px solid var(--line);padding:7px 14px;color:var(--sand)!important;
+  transition:border-color .2s,background .2s;
+}
+.nav-cta:hover{border-color:var(--amber);background:rgba(217,164,65,.08)}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:120px 0 0;overflow:hidden;isolation:isolate;
+}
+.hero-bg{position:absolute;inset:0;z-index:-3;display:block;width:100%;height:100%}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(.82) contrast(1.04)}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    linear-gradient(90deg,rgba(10,11,9,.98) 0%,rgba(10,11,9,.92) 30%,rgba(10,11,9,.55) 52%,rgba(10,11,9,.12) 70%,rgba(10,11,9,.5) 100%),
+    linear-gradient(0deg,var(--bg) 0%,rgba(10,11,9,.98) 20%,rgba(10,11,9,.7) 44%,rgba(10,11,9,.08) 72%,rgba(10,11,9,.55) 100%),
+    linear-gradient(180deg,rgba(10,11,9,1) 0%,rgba(10,11,9,.96) 12%,rgba(10,11,9,.55) 22%,rgba(10,11,9,0) 32%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 74% 46%,rgba(217,164,65,.1),transparent 55%);
+}
+.hero-main{padding-bottom:54px}
+.eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);
+}
+.eyebrow::before{content:"";width:42px;height:1px;background:var(--amber);opacity:.7}
+.hero h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(72px,12vw,152px);line-height:.96;letter-spacing:.02em;
+  margin:20px 0 8px;color:#f2ead7;
+  text-shadow:0 8px 40px rgba(0,0,0,.55);
+}
+.hero-en{
+  font-family:var(--mono);font-size:clamp(11px,1.4vw,15px);letter-spacing:.46em;
+  color:var(--sand-dim);text-transform:uppercase;margin-bottom:26px;
+}
+.hero-lead{max-width:600px;font-size:17px;font-weight:300;color:#c9c2af;line-height:1.9}
+.hero-lead strong{color:var(--sand);font-weight:500}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--sand-dim);
+  border:1px solid rgba(217,201,165,.22);padding:6px 11px;background:rgba(10,11,9,.35);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;padding:14px 24px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--line);transition:all .22s ease;
+}
+.btn .arrow{transition:transform .22s ease}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:#16130b;font-weight:500}
+.btn-primary:hover{background:#e6b457}
+.btn-ghost{color:var(--sand);background:rgba(10,11,9,.35)}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+.hero-stats{
+  border-top:1px solid rgba(217,201,165,.18);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:linear-gradient(0deg,rgba(10,11,9,.99),rgba(10,11,9,.88));
+  backdrop-filter:blur(4px);
+}
+.hero-stat{padding:24px 28px;border-right:1px solid rgba(217,201,165,.12)}
+.hero-stat:last-child{border-right:none}
+.hero-stat b{display:block;font-family:var(--serif);font-size:34px;font-weight:700;color:var(--sand);line-height:1}
+.hero-stat b i{font-style:normal;font-family:var(--mono);font-size:14px;color:var(--muted);font-weight:400;margin-left:4px;letter-spacing:.04em}
+.hero-stat span{display:block;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.scroll-hint{
+  position:absolute;right:34px;bottom:118px;writing-mode:vertical-rl;
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--muted);
+  display:flex;align-items:center;gap:12px;
+}
+.scroll-hint::after{content:"";width:1px;height:46px;background:linear-gradient(var(--amber),transparent)}
+
+/* ===== 通用 section ===== */
+.section{padding:108px 0;position:relative}
+.section + .section{border-top:1px solid var(--line-soft)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:52px}
+.sec-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--amber);text-transform:uppercase;margin-bottom:14px}
+.sec-title{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1.2;color:#efe7d4;letter-spacing:.01em}
+.sec-sub{max-width:440px;color:var(--muted);font-size:14px;line-height:1.85}
+.rule{height:1px;background:var(--line);flex:0 0 180px;margin-bottom:10px}
+
+/* ===== 概览 ===== */
+.overview-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}
+.overview-copy p{color:#b9b2a0;font-size:15.5px;line-height:1.95;margin-bottom:18px}
+.overview-copy p strong{color:var(--sand);font-weight:500}
+.quote{
+  margin-top:30px;padding:20px 24px;border-left:2px solid var(--amber);
+  background:linear-gradient(90deg,rgba(217,164,65,.07),transparent);
+  font-family:var(--serif);font-size:17px;color:var(--sand);line-height:1.8;
+}
+.loop-title{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:18px}
+.loop{list-style:none;border-top:1px solid var(--line)}
+.loop li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:15px 4px;border-bottom:1px solid var(--line-soft);transition:background .2s}
+.loop li:hover{background:rgba(217,164,65,.035)}
+.loop .no{font-family:var(--mono);font-size:11px;color:var(--amber);padding-top:3px}
+.loop b{display:block;font-weight:500;font-size:15px;color:var(--sand);letter-spacing:.02em}
+.loop small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:2px}
+.constraints{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line);margin-top:64px}
+.constraint{background:var(--bg-2);padding:22px 24px}
+.constraint .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.constraint .v{font-size:14px;color:var(--sand);margin-top:8px;line-height:1.55}
+.constraint .v em{font-style:normal;color:var(--amber)}
+
+/* ===== 系统卡 ===== */
+.sys-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.sys-card{
+  background:var(--bg-2);padding:34px 34px 30px;position:relative;
+  transition:background .3s ease;
+}
+.sys-card:hover{background:#12150f}
+.sys-card::before{
+  content:attr(data-no);position:absolute;top:26px;right:30px;
+  font-family:var(--mono);font-size:11px;color:#3d4034;letter-spacing:.1em;
+}
+.sys-card h3{font-family:var(--serif);font-size:23px;font-weight:700;color:#eee6d3;margin:0 0 6px}
+.sys-card .tagline{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--amber);margin-bottom:16px}
+.sys-card p{font-size:14px;color:#a9a391;line-height:1.9;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tags span{font-family:var(--mono);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:4px 8px;letter-spacing:.04em}
+.strip{
+  margin-top:1px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-top:none;
+}
+.strip > div{background:var(--bg-2);padding:24px 30px;font-size:13.5px;color:#a9a391;line-height:1.85}
+.strip b{display:block;color:var(--sand);font-weight:500;font-size:12px;font-family:var(--mono);letter-spacing:.12em;margin-bottom:8px;text-transform:uppercase}
+
+/* ===== 技术 ===== */
+.tech-intro{max-width:700px;color:#b9b2a0;font-size:15.5px;line-height:1.95;margin-bottom:56px}
+.tech-block{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:52px 0;border-top:1px solid var(--line-soft)}
+.tech-block:first-of-type{border-top:none;padding-top:0}
+.tech-block.reverse .tech-text{order:2}
+.tech-block.reverse .tech-media{order:1}
+.tech-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;margin-bottom:14px}
+.tech-block h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);font-weight:700;color:#eee6d3;line-height:1.35;margin-bottom:18px}
+.tech-block p{font-size:14.5px;color:#a9a391;line-height:1.95;margin-bottom:16px}
+.tech-block p code{font-family:var(--mono);font-size:12.5px;color:var(--sand);background:rgba(217,201,165,.07);padding:2px 5px}
+.module-list{
+  border:1px solid var(--line);background:#0d0f0b;padding:18px 20px;margin-top:22px;
+  font-family:var(--mono);font-size:12px;color:#8f9a84;line-height:2;
+}
+.module-list span{color:var(--amber)}
+.tech-terminal-note{margin-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.tech-media{position:relative}
+.tech-media img{width:100%;border:1px solid var(--line);filter:saturate(.95)}
+.tech-media figcaption{margin-top:12px;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em;line-height:1.7}
+.tech-nums{display:flex;flex-wrap:wrap;gap:26px;margin-top:24px}
+.tech-nums div b{display:block;font-family:var(--mono);font-size:22px;color:var(--sand);font-weight:500}
+.tech-nums div span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.tech-list{list-style:none;margin-top:18px;border-top:1px solid var(--line-soft)}
+.tech-list li{padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:#a9a391;display:flex;gap:12px}
+.tech-list li::before{content:"—";color:var(--amber);flex:none}
+
+/* ===== 数据 ===== */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.stat{background:var(--bg-2);padding:34px 28px 30px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border:1px solid rgba(217,164,65,.1);transform:rotate(45deg)}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(34px,3.4vw,48px);font-weight:700;color:var(--sand);line-height:1.1}
+.stat b small{font-size:.42em;font-weight:400;color:var(--amber);margin-left:4px;font-family:var(--mono)}
+.stat span{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.stat-note{margin-top:18px;font-family:var(--mono);font-size:10.5px;color:#5f6253;letter-spacing:.04em}
+
+/* ===== 时间线 ===== */
+.timeline{position:relative;margin-left:8px;padding-left:38px;border-left:1px solid var(--line)}
+.tl-item{position:relative;padding:0 0 34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-43px;top:8px;width:9px;height:9px;
+  background:var(--bg);border:1px solid var(--amber);transform:rotate(45deg);
+}
+.tl-item.hot::before{background:var(--amber);box-shadow:0 0 18px rgba(217,164,65,.5)}
+.tl-date{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--amber);margin-bottom:6px}
+.tl-item h4{font-family:var(--serif);font-size:19px;font-weight:700;color:#eee6d3;margin-bottom:6px}
+.tl-item p{font-size:13.5px;color:#9d9786;line-height:1.85;max-width:720px}
+
+/* ===== 画廊 ===== */
+.gal-feature{position:relative;border:1px solid var(--line);background:var(--panel);cursor:zoom-in;margin-bottom:20px;overflow:hidden}
+.gal-feature img{width:100%;height:auto;transition:transform .6s ease,filter .4s ease;filter:saturate(.95)}
+.gal-feature:hover img{transform:scale(1.01);filter:saturate(1.05)}
+.gallery{columns:2;column-gap:20px}
+.gal-item{position:relative;display:block;border:1px solid var(--line);background:var(--panel);cursor:zoom-in;overflow:hidden;break-inside:avoid;margin:0 0 20px}
+.gal-item img{width:100%;height:auto;transition:transform .6s ease,filter .4s ease;filter:saturate(.95)}
+.gal-item:hover img{transform:scale(1.02);filter:saturate(1.05)}
+.gal-item figcaption,.gal-feature figcaption{
+  display:flex;justify-content:space-between;gap:16px;align-items:center;
+  padding:13px 18px;background:var(--panel);border-top:1px solid var(--line-soft);
+}
+.gal-item figcaption b,.gal-feature figcaption b{font-weight:400;font-size:12.5px;color:var(--sand);line-height:1.5}
+.gal-item figcaption span,.gal-feature figcaption span{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+
+/* ===== 复盘 ===== */
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.review-col{background:var(--bg-2);padding:36px}
+.review-col h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px}
+.review-col.good h3{color:var(--teal)}
+.review-col.todo h3{color:var(--rust)}
+.review-col ul{list-style:none}
+.review-col li{padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:14px;color:#a9a391;line-height:1.8;display:flex;gap:12px}
+.review-col li:last-child{border-bottom:none}
+.review-col.good li::before{content:"+";color:var(--teal);font-family:var(--mono);flex:none}
+.review-col.todo li::before{content:"−";color:var(--rust);font-family:var(--mono);flex:none}
+
+/* ===== 试玩 ===== */
+.play-card{
+  border:1px solid var(--line);background:
+    radial-gradient(ellipse at 82% 20%,rgba(217,164,65,.12),transparent 50%),
+    linear-gradient(135deg,#151811,#0d0f0b);
+  padding:64px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;position:relative;overflow:hidden;
+}
+.play-card::before{
+  content:"";position:absolute;inset:14px;border:1px solid rgba(217,164,65,.08);pointer-events:none;
+}
+.play-card h2{font-family:var(--serif);font-size:clamp(32px,4vw,48px);font-weight:900;color:#f1e9d6;line-height:1.2;margin:14px 0 16px}
+.play-card p{color:#a9a391;font-size:14.5px;line-height:1.9;max-width:520px}
+.play-actions{display:flex;flex-direction:column;align-items:stretch;gap:16px;width:100%}
+.play-sheet{border:1px solid var(--line);background:rgba(8,9,7,.45);width:100%}
+.play-sheet div{display:flex;justify-content:space-between;gap:14px;padding:11px 16px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:10.5px}
+.play-sheet div:last-child{border-bottom:none}
+.play-sheet span{color:var(--muted);letter-spacing:.12em}
+.play-sheet b{color:var(--sand);font-weight:400;letter-spacing:.04em}
+.play-actions .btn{justify-content:center}
+.play-note{font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.9;letter-spacing:.03em}
+.play-specs{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;display:flex;gap:32px;flex-wrap:wrap}
+.play-specs div span{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em}
+.play-specs div b{font-family:var(--mono);font-size:13px;color:var(--sand);font-weight:500}
+
+/* ===== 页脚 ===== */
+.footer{border-top:1px solid var(--line-soft);padding:42px 0 54px}
+.footer-in{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;flex-wrap:wrap}
+.footer-brand{font-family:var(--serif);font-size:20px;color:var(--sand)}
+.footer-brand span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--muted);margin-top:6px}
+.footer-meta{font-family:var(--mono);font-size:10.5px;color:#5f6253;line-height:2;text-align:right;letter-spacing:.04em}
+
+/* ===== 灯箱 ===== */
+.lightbox{
+  position:fixed;inset:0;z-index:100;background:rgba(5,6,4,.94);
+  display:none;align-items:center;justify-content:center;padding:40px;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:94vw;max-height:86vh;border:1px solid var(--line);object-fit:contain}
+.lightbox-cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+.lightbox-close{
+  position:absolute;top:22px;right:30px;background:none;border:1px solid var(--line);
+  color:var(--sand);font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:8px 14px;cursor:pointer;
+}
+.lightbox-close:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ===== 动效 ===== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ===== 响应式 ===== */
+@media (max-width:980px){
+  .nav-links{display:none}
+  .hero{min-height:92vh}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .hero-stat:nth-child(2){border-right:none}
+  .hero-stat:nth-child(1),.hero-stat:nth-child(2){border-bottom:1px solid rgba(217,201,165,.12)}
+  .scroll-hint{display:none}
+  .overview-grid,.tech-block,.play-card{grid-template-columns:1fr;gap:34px}
+  .tech-block.reverse .tech-text,.tech-block.reverse .tech-media{order:0}
+  .constraints{grid-template-columns:repeat(2,1fr)}
+  .sys-grid{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery{columns:1}
+  .review-grid{grid-template-columns:1fr}
+  .play-card{padding:38px 26px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .rule{display:none}
+  .section{padding:76px 0}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .hero::before{
+    background:linear-gradient(180deg,rgba(10,11,9,.95) 0%,rgba(10,11,9,.8) 24%,rgba(10,11,9,.66) 48%,rgba(10,11,9,.9) 72%,var(--bg) 100%);
+  }
+  .hero h1{font-size:clamp(56px,17vw,84px)}
+  .hero-lead{font-size:15px}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .hero-stat{padding:18px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:24px 18px}
+  .footer-meta{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">MQ</span>
+      <b>末日镖局</b>
+      <span>/ PORTFOLIO</span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">概览</a>
+      <a href="#systems">系统</a>
+      <a href="#tech">技术</a>
+      <a href="#data">数据</a>
+      <a href="#timeline">历程</a>
+      <a href="#gallery">界面</a>
+      <a href="#play" class="nav-cta">试玩 ↗</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header class="hero" id="top">
+  <picture class="hero-bg">
+    <source media="(max-width:640px)" srcset="assets/shot_mobilemap.png">
+    <img src="assets/shot_hero.png" width="2560" height="1290" alt="《末日镖局》32×32 外环战场实机画面">
+  </picture>
+  <div class="hero-main">
+    <div class="wrap">
+      <div class="eyebrow">独立游戏作品集 · 2026</div>
+      <h1>末日镖局</h1>
+      <div class="hero-en">Mission Quarter</div>
+      <p class="hero-lead">
+        丧尸爆发后的东南亚小国，你接手一家四人安保公司。接合同、编队进图、清场搜刮、活着撤离，回公司卖货、改装、扩编。
+        <strong>这是一门末日里的生意，不是一场英雄叙事。</strong>
+      </p>
+      <div class="hero-meta">
+        <span class="chip">2.5D 末世安保运营 RTS</span>
+        <span class="chip">Cocos Creator 3.8.8</span>
+        <span class="chip">微信 / 抖音小游戏</span>
+        <span class="chip">纯 IAA · 无内购</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="assets/play.html" target="_blank" rel="noopener">试玩网页版 <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#systems">查看系统拆解 <span class="arrow">↓</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-stats">
+      <div class="hero-stat"><b>28</b><span>关卡 / 4 章</span></div>
+      <div class="hero-stat"><b>628</b><span>自动化断言</span></div>
+      <div class="hero-stat"><b>112</b><span>次构建</span></div>
+      <div class="hero-stat"><b>7.85<i>MB</i></b><span>抖音小游戏包体</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+
+<main>
+
+<!-- ===== 01 概览 ===== -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">01 / Overview</div>
+        <h2 class="sec-title">一家安保公司的<br>末日账本。</h2>
+      </div>
+      <p class="sec-sub">把「打丧尸」做成「跑生意」：每一次出车都要算弹药、伤员、油钱和行情。项目从 2026 年 11 月 26 日立项，11 天内推进到 v5.26 / build112。</p>
+    </div>
+
+    <div class="overview-grid">
+      <div class="overview-copy reveal">
+        <p>病毒爆发后，塔汶只剩零散政权。国家级军队缺位，私人武装成了唯一能接活的力量——救人质、抢资料、护商队、守据点，价高者得。</p>
+        <p>玩家从 <strong>4 人小队、2600 现金</strong> 起步：合同池随声望解锁，打完一单进入下一天；弹药、医疗、维修、运营费逐项扣除，战利品要带回公司才能变现。打不过可以撤，但撤了也要付成本。</p>
+        <p>我想验证的是一件事：<strong>在小游戏包体与广告变现的硬约束下，能不能做出一个有真实取舍的运营型 RTS。</strong></p>
+        <div class="quote">“先活下来，再谈扩张。”</div>
+      </div>
+
+      <div class="reveal">
+        <div class="loop-title">Core Loop / 核心循环</div>
+        <ol class="loop">
+          <li><span class="no">01</span><div><b>接单</b><small>合同池按声望解锁；每天 3 单悬赏，报酬 +30% ~ +50%</small></div></li>
+          <li><span class="no">02</span><div><b>编队</b><small>10 人上限，按特长、军衔、阵型选人；伤员自动退出</small></div></li>
+          <li><span class="no">03</span><div><b>进图</b><small>24×24 / 32×32 等轴战场；八方向 A*，楼体与街具真实挡路</small></div></li>
+          <li><span class="no">04</span><div><b>作战</b><small>自动齐射 + 三技能；散兵 / 横队 / 纵队，可临阵变阵</small></div></li>
+          <li><span class="no">05</span><div><b>搜刮</b><small>3 档品质、60 处搜刮点；稀有物资要清守卫才拿得到</small></div></li>
+          <li><span class="no">06</span><div><b>经营</b><small>黑市行情、军械改装、设施升级、招募扩编，再打下一单</small></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="constraints reveal">
+      <div class="constraint"><div class="k">包体约束</div><div class="v">抖音 release <em>7.85 MB</em><br>低于 30 MB 上限，不依赖分包</div></div>
+      <div class="constraint"><div class="k">变现方式</div><div class="v">纯 IAA，<em>8 个广告点位</em><br>全部由玩家主动触发</div></div>
+      <div class="constraint"><div class="k">单局节奏</div><div class="v"><em>90–180 秒</em> 一单<br>横屏 1280×720，点击操作</div></div>
+      <div class="constraint"><div class="k">性能目标</div><div class="v">千元机 <em>30 帧</em><br>Canvas 2D 等轴渲染</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 系统 ===== -->
+<section class="section" id="systems">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">02 / Systems</div>
+        <h2 class="sec-title">六个系统，<br>一条完整的经营链。</h2>
+      </div>
+      <p class="sec-sub">战斗不是孤立的关卡，而是经营循环里的一次成本支出。下面每一条都不是面板文案，而是进入真实结算的规则。</p>
+    </div>
+
+    <div class="sys-grid">
+      <article class="sys-card reveal" data-no="SYS-01">
+        <h3>战术战斗</h3>
+        <div class="tagline">28 张合同，四种任务变体</div>
+        <p>24 张 24×24 常规图 + 4 张 32×32 外环图；清剿、护送、防守、回收四类目标。夜间命中 −18%；164 栋楼体挡路挡视线，全 / 半掩体分层；2×2 车队按多格占位寻路。</p>
+        <div class="tags"><span>A* 八方向</span><span>掩体分层</span><span>昼夜</span><span>多格编队</span></div>
+      </article>
+
+      <article class="sys-card reveal" data-no="SYS-02">
+        <h3>战术决策</h3>
+        <div class="tagline">打不过时，先想怎么走</div>
+        <p>烟雾、压制、急救三个技能；散兵 / 横队 / 纵队三套阵型，战斗中可以临阵变阵，代价是 14 秒冷却 + 1 秒僵直。无尽模式支持 3 秒战术走位，走位期间敌方命中 −22%，侧移可以躲开破城者冲撞。</p>
+        <div class="tags"><span>三技能</span><span>三阵型</span><span>走位规避</span></div>
+      </article>
+
+      <article class="sys-card reveal" data-no="SYS-03">
+        <h3>无尽围城</h3>
+        <div class="tagline">每天一次，考验什么时候撤</div>
+        <p>240 秒、16 秒一波。每 5 波出「破城者」：生命 ×1.7，半血狂暴，9 秒一次冲撞；第 6 波起混入金色精英（生命 ×1.75，击杀 +30 弹）。清满 3 波可主动撤离，收益按已清波次结算。</p>
+        <div class="tags"><span>波次</span><span>Boss</span><span>撤离决策</span></div>
+      </article>
+
+      <article class="sys-card reveal" data-no="SYS-04">
+        <h3>经营成长</h3>
+        <div class="tagline">把现金换成下一单的胜率</div>
+        <p>医疗、军械、靶场、情报四类设施；6 种武器 × 3 级改装，全队共享；5 种队员特长、10 人编队；每日悬赏、公司日志、成就墙、周报与最近 8 周档案。每一笔支出都会写进日志。</p>
+        <div class="tags"><span>改装</span><span>特长</span><span>编队</span><span>周报</span></div>
+      </article>
+
+      <article class="sys-card reveal" data-no="SYS-05">
+        <h3>经济黑市</h3>
+        <div class="tagline">今天卖，还是压到明天</div>
+        <p>6 类战利品按品类定价，收货价 85% ±10%；每日行情在 ×0.92–×1.12 间轮换，面板直接给明日预告与压仓成本。支持单卖与一键全卖，结算页显示回公司估值。</p>
+        <div class="tags"><span>行情</span><span>压仓</span><span>估值</span></div>
+      </article>
+
+      <article class="sys-card reveal" data-no="SYS-06">
+        <h3>内容生成</h3>
+        <div class="tagline">用确定性随机扩内容</div>
+        <p>4 种合同词缀按「关卡 id + 游戏日」生成，同一天重开不变；3 档搜刮品质（1.1s / 1.8s / 2.4s）；14 种街具、5 套程序化地面、60 处可搜刮点。固定种子保证同一地图完全一致。</p>
+        <div class="tags"><span>词缀</span><span>搜刮</span><span>种子</span></div>
+      </article>
+    </div>
+
+    <div class="strip reveal">
+      <div><b>变现 / Monetization</b>8 个广告点位全部由玩家主动触发：补弹、治疗、免费招募、报酬翻倍。没有插屏，没有强制观看；联调期用模拟发奖，换真实 ID 后自动失效。</div>
+      <div><b>引导 / Onboarding</b>首局三步引导；出击简报直接给「火力充足 / 勉强能打 / 火力不足」与可执行建议，战后复盘对比「评估 vs 实际」，让失败可解释。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 技术 ===== -->
+<section class="section" id="tech">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">03 / Engineering</div>
+        <h2 class="sec-title">规则先跑通，<br>画面才有意义。</h2>
+      </div>
+      <p class="sec-sub">从第一天起，项目就按「能测试」来写：规则不依赖引擎，表现只读状态，每次改动都留可复现的证据。</p>
+    </div>
+
+    <div class="tech-block reveal">
+      <div class="tech-text">
+        <div class="tech-kicker">01 / Deterministic Core</div>
+        <h3>纯逻辑内核，先让规则跑起来</h3>
+        <p><code>assets/scripts/core/</code> 里是整套无引擎依赖的规则：任务、经济、无尽、词缀、搜刮、路网、地面、痕迹、打击感。每个模块都能在 Node 里直接跑，固定种子保证同一关重开一致。</p>
+        <p>测试与渲染彻底解耦之后，才敢在一周内连续加系统：改完规则先跑断言，断言过了再看画面。</p>
+        <div class="module-list">
+          <span>core/</span> mission.js · economy.js · endless.js · modifiers.js · scavenge.js<br>
+          <span>　　</span> streets.js · ground.js · tracks.js · impact.js · readiness.js<br>
+          <span>test/</span> 628 assertions · 28 levels · deterministic seeds
+        </div>
+      </div>
+      <div class="tech-media">
+        <div class="tech-nums">
+          <div><b>628</b><span>条断言</span></div>
+          <div><b>10×12</b><span>编制 × 种子地图探针</span></div>
+          <div><b>30</b><span>单经营模拟</span></div>
+        </div>
+        <ul class="tech-list">
+          <li>同一关卡、同一种子，重开地形与掉落完全一致</li>
+          <li>战斗、经济、词缀共用同一份规则，面板不另算一套</li>
+          <li>无头模拟可批量跑胜率、耗弹与净额，不靠手点</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tech-block reverse reveal">
+      <div class="tech-text">
+        <div class="tech-kicker">02 / Isometric Renderer</div>
+        <h3>楼要立起来，路要绕开楼</h3>
+        <p>楼体从格点向上生长，按最靠前的格子参与等轴深度排序；自己人被楼挡住时，楼体降透明并补 X 光轮廓。地面是 7 层程序化质感：逐格色差、骨料、板缝、楼脚阴影、水洼高光、井盖、裂缝。</p>
+        <p>道路沿 A* 主路线生成，楼脚自动补人行道台，目标点与撤离点补斑马线，沿路每 4.8 格补路灯——全部是纯表现层，不改寻路、碰撞与战斗数值。</p>
+        <div class="tags" style="margin-top:22px"><span>深度排序</span><span>遮挡 X 光</span><span>程序化地面</span><span>街区路网</span></div>
+      </div>
+      <figure class="tech-media">
+        <img src="assets/shot_streetmap.png" width="2200" height="1040" alt="build112 OP-01 街区路网地图特写" loading="lazy">
+        <figcaption>build112 · OP-01：A* 主路线被压成 3 段直路，4 个楼脚人行道台、6 盏路灯、3 条斑马线。</figcaption>
+      </figure>
+    </div>
+
+    <div class="tech-block reveal">
+      <div class="tech-text">
+        <div class="tech-kicker">03 / Combat Feel</div>
+        <h3>0.08 秒的曳光，和 7.6 像素的震动</h3>
+        <p>曳光从枪口真实推进到目标，命中反溅 6 颗火花，击杀炸开 8 片碎片 + 3 团扬尘；破城者冲撞落点有双层冲击环与 10 片碎石。</p>
+        <p>镜头震动只挪 <code>mapRoot</code>，寻路坐标不动；脚印、车辙、冲撞焦痕、油渍四类战场痕迹按时间淡出，全部确定性可断言。</p>
+        <div class="tech-nums">
+          <div><b>0.08s</b><span>曳光</span></div>
+          <div><b>6</b><span>命中火花</span></div>
+          <div><b>8</b><span>击杀碎片</span></div>
+          <div><b>2.6/4.4/7.6</b><span>震动档位 px</span></div>
+        </div>
+      </div>
+      <figure class="tech-media">
+        <img src="assets/shot_impact.png" width="1280" height="720" alt="build110 OP-27 战斗打击感实机画面" loading="lazy">
+        <figcaption>build110 · OP-27 水厂：曳光推进、命中火花与镜头微震。</figcaption>
+      </figure>
+    </div>
+
+    <div class="tech-block reverse reveal">
+      <div class="tech-text">
+        <div class="tech-kicker">04 / Pipeline</div>
+        <h3>11 天，112 次构建，每次都留证据</h3>
+        <p>Cocos Creator 3.8.8 命令行构建；每次改动先跑断言，再用无头 Edge 走真实流程截图，关键版本到抖音开发者工具复验。验收脚本本身就是项目的一部分。</p>
+        <ul class="tech-list">
+          <li>628 条断言覆盖战斗、经济、无尽、词缀、搜刮、路网</li>
+          <li>无头浏览器全流程取证：首屏 → 简报 → 战斗 → 结算</li>
+          <li>双端构建：Web 7.82 MB / 抖音 7.85 MB</li>
+          <li>11 天从 v0.1 推进到 v5.26，共 112 次构建</li>
+        </ul>
+      </div>
+      <div class="tech-media">
+        <div class="module-list">
+          <span>$</span> node tools/test.mjs<br>
+          → 628 passed<br><br>
+          <span>$</span> node tools/street_web_b112.mjs<br>
+          → STREET_WEB_OK · 0 error<br><br>
+          <span>$</span> CocosCreator.exe --build ...<br>
+          → Finished in ... · build112
+        </div>
+        <p class="tech-terminal-note">↑ 实际验收命令与输出节选</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 数据 ===== -->
+<section class="section" id="data">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">04 / By the Numbers</div>
+        <h2 class="sec-title">项目数据</h2>
+      </div>
+      <p class="sec-sub">口径：v5.26 / build112，2026-12-06。所有数字来自工程 README、测试输出与构建产物。</p>
+    </div>
+
+    <div class="stats-grid reveal">
+      <div class="stat"><b>28<small>关</small></b><span>24 张 24×24 + 4 张 32×32 外环</span></div>
+      <div class="stat"><b>628<small>条</small></b><span>自动化断言，覆盖 6 大系统</span></div>
+      <div class="stat"><b>112<small>次</small></b><span>构建，11 天迭代</span></div>
+      <div class="stat"><b>164<small>栋</small></b><span>可挡视线的等轴楼体</span></div>
+      <div class="stat"><b>60<small>处</small></b><span>可搜刮街具点，3 档品质</span></div>
+      <div class="stat"><b>14<small>条</small></b><span>原创音频：12 SFX + 2 BGM</span></div>
+      <div class="stat"><b>7.85<small>MB</small></b><span>抖音小游戏 release 包</span></div>
+      <div class="stat"><b>8<small>个</small></b><span>广告点位，全部主动触发</span></div>
+    </div>
+    <div class="stat-note reveal">* 包体为 81 文件 / 7,846,362 字节；Web 包 80 文件 / 7,821,059 字节。</div>
+  </div>
+</section>
+
+<!-- ===== 05 历程 ===== -->
+<section class="section" id="timeline">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">05 / Timeline</div>
+        <h2 class="sec-title">11 天，<br>从骨架到 28 关。</h2>
+      </div>
+      <p class="sec-sub">没有一次性的大版本，只有每天可验收的小步：上午加规则，下午跑断言，晚上构建取证。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">11.26 · DAY 01</div>
+        <h4>立项与引擎选型</h4>
+        <p>对比 UE5 / Unity / Cocos：UE 的 wasm 子包约 24 MB，逼近 30 MB 上限，不适合首发；最终锁定 Cocos Creator 3.8.8，完成工程骨架与第一张可打完的地图。</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">11.27 · DAY 02</div>
+        <h4>v0.5 单局闭环可玩</h4>
+        <p>移动、齐射、技能、撤离、结算跑通；12 个原创音效 + 2 条 BGM 接入；产出免编辑器的单文件网页预览。</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">11.29 · DAY 04</div>
+        <h4>v1.x 战场可读性</h4>
+        <p>A* 八方向寻路、多格编队、2×2 车队导航；楼体立起并参与深度排序，被遮挡时补 X 光轮廓；小地图、波次预警、战后复盘依次落地。</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">12.01 · DAY 06</div>
+        <h4>v3.x 经营闭环成立</h4>
+        <p>黑市按品类定价、每日行情与明日预告、单卖 / 全卖、每日悬赏、自动存档；「打一单 → 卖货 → 改装 → 再打一单」第一次完整成立。</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">12.02 · DAY 07</div>
+        <h4>v4.x 公司层与外环</h4>
+        <p>成就墙、周报与 8 周档案；地图从固定 24×24 扩成任务级尺寸，新增 4 张 32×32 外环合同，关卡 24 → 28。</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">12.03 · DAY 08</div>
+        <h4>v5.x 深度系统</h4>
+        <p>军械库改装、队员特长、出战编队、战术阵型、临阵变阵、合同词缀、词缀情报、无尽围城——成长与战术开始互相咬合。</p>
+      </div>
+      <div class="tl-item hot reveal">
+        <div class="tl-date">12.06 · DAY 11</div>
+        <h4>v5.26 / build112</h4>
+        <p>街区路网、精英感染者、战斗打击感、战场痕迹、地面质感逐项落地；628 条断言全过，抖音与 Web 双端构建完成。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 界面 ===== -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">06 / Screens</div>
+        <h2 class="sec-title">界面与战场</h2>
+      </div>
+      <p class="sec-sub">以下截图均来自真实构建运行，不是概念图。点击可放大。</p>
+    </div>
+
+    <figure class="gal-feature reveal" data-lightbox data-src="assets/shot_company_rich.png" data-cap="公司页 · 第 55 天，7 人小队与 5 张终局合同">
+      <img src="assets/shot_company_rich.png" width="1160" height="590" alt="公司经营页：小队、合同池、设施与黑市入口">
+      <figcaption><b>公司页 · 小队、合同池、设施与黑市入口</b><span>BUILD 94 / 经营层</span></figcaption>
+    </figure>
+
+    <div class="gallery">
+      <figure class="gal-item reveal" data-lightbox data-src="assets/shot_brief.png" data-cap="出击简报 · 战力评估直接给结论与建议">
+        <img src="assets/shot_brief.png" width="2560" height="1440" alt="出击简报界面：词缀、目标、敌情与战力评估" loading="lazy">
+        <figcaption><b>出击简报 · 评估与建议</b><span>BUILD 112 / 简报</span></figcaption>
+      </figure>
+
+      <figure class="gal-item reveal" data-lightbox data-src="assets/shot_armory.png" data-cap="军械库 · 6 种武器 × 3 级改装">
+        <img src="assets/shot_armory.png" width="2560" height="1440" alt="军械库改装面板：六种武器与三级改装" loading="lazy">
+        <figcaption><b>军械库 · 6 武器 × 3 级</b><span>BUILD 112 / 成长</span></figcaption>
+      </figure>
+
+      <figure class="gal-item reveal" data-lightbox data-src="assets/shot_market.png" data-cap="黑市 · 每日行情与压仓提示">
+        <img src="assets/shot_market.png" width="1120" height="594" alt="黑市面板：战利品估值、行情与一键全卖" loading="lazy">
+        <figcaption><b>黑市 · 行情与压仓成本</b><span>BUILD 67 / 经济</span></figcaption>
+      </figure>
+
+      <figure class="gal-item reveal" data-lightbox data-src="assets/shot_battle_a.png" data-cap="OP-25 外环物流园 · 32×32 大地图交火">
+        <img src="assets/shot_battle_a.png" width="2560" height="1440" alt="32×32 外环战场交火画面" loading="lazy">
+        <figcaption><b>OP-25 · 32×32 外环交火</b><span>BUILD 112 / 战斗</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 复盘 ===== -->
+<section class="section" id="review">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">07 / Retrospective</div>
+        <h2 class="sec-title">复盘</h2>
+      </div>
+      <p class="sec-sub">作品集不是只展示结果，也要说明哪些判断成立、哪些还没做完。</p>
+    </div>
+
+    <div class="review-grid reveal">
+      <div class="review-col good">
+        <h3>做对了 / What worked</h3>
+        <ul>
+          <li>先定约束再选引擎：30 MB 包体直接排除 UE5 首发，省掉最贵的一次返工。</li>
+          <li>规则与渲染分离：628 条断言能在 Node 里跑，才敢连续加系统。</li>
+          <li>每次改动都留断言、截图和状态探针，回归成本可控。</li>
+          <li>用确定性随机扩内容：词缀、搜刮品质、街具、路网都不靠手摆。</li>
+        </ul>
+      </div>
+      <div class="review-col todo">
+        <h3>还差什么 / What's next</h3>
+        <ul>
+          <li>真实 AppID 与广告 SDK 尚未接入，目前仍是占位广告位。</li>
+          <li>逐帧 / Spine 动画未做，单位与敌人仍是程序化 Q 版表现。</li>
+          <li>难度靠模拟与自测校准，缺少真人留存与付费验证。</li>
+          <li>美术与音效仍是原型级，离正式上线品质还有距离。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08 试玩 ===== -->
+<section class="section" id="play">
+  <div class="wrap">
+    <div class="play-card reveal">
+      <div>
+        <div class="sec-eyebrow">08 / Playable</div>
+        <h2>现在就能玩。</h2>
+        <p>单文件网页版，横屏 1280×720。鼠标点击地面移动，遇敌自动开火；首次进入有 3 步引导。建议先打一张 OP-01，再回公司看黑市。</p>
+        <div class="play-specs">
+          <div><span>版本</span><b>v5.26 / build112</b></div>
+          <div><span>抖音包</span><b>7.85 MB</b></div>
+          <div><span>Web 包</span><b>7.82 MB</b></div>
+        </div>
+      </div>
+      <div class="play-actions">
+        <div class="play-sheet">
+          <div><span>ENGINE</span><b>Cocos Creator 3.8.8</b></div>
+          <div><span>PLATFORM</span><b>微信 / 抖音小游戏</b></div>
+          <div><span>MODEL</span><b>纯 IAA · 无内购</b></div>
+          <div><span>BUILD</span><b>v5.26 / build112</b></div>
+        </div>
+        <a class="btn btn-primary" href="assets/play.html" target="_blank" rel="noopener">打开试玩版 <span class="arrow">→</span></a>
+        <div class="play-note">试玩版为同源单文件预览，不含真实广告 SDK；<br>数据保存在浏览器本地，刷新即重置。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">末日镖局<span>MISSION QUARTER / 2026</span></div>
+    <div class="footer-meta">个人项目 · 系统 / 数值 / 关卡 / 渲染 / 验收<br>截图与数据来自 build112 实机运行</div>
+  </div>
+</footer>
+
+<!-- ===== 灯箱 ===== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">关闭 ESC</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<script>
+(function(){
+  // 导航滚动状态
+  var nav = document.getElementById('nav');
+  function onScroll(){
+    if(window.scrollY > 40){ nav.classList.add('scrolled'); }
+    else{ nav.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // 滚动出现
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+    reveals.forEach(function(el, i){
+      el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // 当前栏目高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ so.observe(s); });
+  }
+
+  // 灯箱
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  function open(src, cap){
+    lbImg.src = src; lbImg.alt = cap || '';
+    lbCap.textContent = cap || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    lb.classList.remove('open');
+    lbImg.src = '';
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-lightbox]').forEach(function(fig){
+    fig.addEventListener('click', function(){
+      open(fig.getAttribute('data-src'), fig.getAttribute('data-cap'));
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  lb.addEventListener('click', function(e){ if(e.target === lb){ close(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ close(); } });
+})();
+</script>
+</body>
+</html>
