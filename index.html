@@ -413,7 +413,7 @@ img{display:block;max-width:100%}
         <span class="chip">纯 IAA · 无内购</span>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="assets/play.html" target="_blank" rel="noopener">试玩网页版 <span class="arrow">→</span></a>
+        <a class="btn btn-primary" href="demo/index.html" data-demo target="_blank" rel="noopener">试玩完整版 <span class="arrow">→</span></a>
         <a class="btn btn-ghost" href="#systems">查看系统拆解 <span class="arrow">↓</span></a>
       </div>
     </div>
@@ -788,7 +788,7 @@ img{display:block;max-width:100%}
       <div>
         <div class="sec-eyebrow">08 / Playable</div>
         <h2>现在就能玩。</h2>
-        <p>单文件网页版，横屏 1280×720。鼠标点击地面移动，遇敌自动开火；首次进入有 3 步引导。建议先打一张 OP-01，再回公司看黑市。</p>
+        <p>完整 Web 构建，横屏 1280×720。从公司页接单、编队、进图；战斗中点地面移动、遇敌自动开火，可随时放技能、换阵型，搜刮后撤出。首次进入有 3 步引导。</p>
         <div class="play-specs">
           <div><span>版本</span><b>v5.26 / build112</b></div>
           <div><span>抖音包</span><b>7.85 MB</b></div>
@@ -802,8 +802,8 @@ img{display:block;max-width:100%}
           <div><span>MODEL</span><b>纯 IAA · 无内购</b></div>
           <div><span>BUILD</span><b>v5.26 / build112</b></div>
         </div>
-        <a class="btn btn-primary" href="assets/play.html" target="_blank" rel="noopener">打开试玩版 <span class="arrow">→</span></a>
-        <div class="play-note">试玩版为同源单文件预览，不含真实广告 SDK；<br>数据保存在浏览器本地，刷新即重置。</div>
+        <a class="btn btn-primary" href="demo/index.html" data-demo target="_blank" rel="noopener">打开完整试玩 <span class="arrow">→</span></a>
+        <div class="play-note">完整 build112 Web 构建，不含真实广告 SDK；<br>进度存浏览器本地。离线试玩请双击「启动作品集.cmd」。</div>
       </div>
     </div>
   </div>
@@ -889,6 +889,16 @@ img{display:block;max-width:100%}
   document.getElementById('lbClose').addEventListener('click', close);
   lb.addEventListener('click', function(e){ if(e.target === lb){ close(); } });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ close(); } });
+
+  // file:// 下浏览器不允许加载本地多文件 Web 构建，直接指向在线完整版
+  if(location.protocol === 'file:'){
+    var online = 'https://gyy147852qq-boop.github.io/mission-quarter-portfolio/demo/';
+    document.querySelectorAll('a[data-demo]').forEach(function(a){
+      a.href = online;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  }
 })();
 </script>
 </body>

@@ -39,13 +39,16 @@
 - **打击感**：0.08 秒曳光推进，命中 6 颗火花、击杀 8 片碎片；镜头震动只挪 `mapRoot`，寻路坐标不动；脚印、车辙、焦痕、油渍按时间淡出。
 - **流水线**：Cocos Creator 命令行构建 + 628 条断言 + 无头 Edge 全流程截图取证；双端产物 Web 7.82 MB / 抖音 7.85 MB。
 
-## 本地预览
+## 试玩
 
-直接用浏览器打开 `index.html` 即可浏览作品集。
+完整版是 v5.26 / build112 的 Web 构建，包含公司经营、28 关合同、技能与三阵型、搜刮、黑市行情、设施升级与无尽围城。
 
-- 试玩入口：首屏与页尾按钮，指向 `assets/play.html`
-- 也可直接打开 `assets/play.html`（同源单文件预览版，v5.26）
+- **在线试玩**：<https://gyy147852qq-boop.github.io/mission-quarter-portfolio/demo/>
+- **本地试玩**：双击 `启动作品集.cmd`，脚本会启动 `http://127.0.0.1:5199/` 并打开作品集；试玩入口在首屏与页尾，指向 `demo/`。
+- 也可以手动运行 `node serve.cjs 5199`，再打开 `http://127.0.0.1:5199/demo/`。
 
+> 直接双击 `index.html` 只能浏览作品集：浏览器的 `file://` 策略不允许加载 Cocos 的多文件构建，页面会自动把试玩按钮指向在线完整版。
+>
 > 试玩版不含真实广告 SDK，演示用模拟发奖；存档保存在浏览器本地。
 
 ## 仓库结构
@@ -53,8 +56,14 @@
 ```text
 .
 ├─ index.html                 # 单页作品集（内联 CSS / JS）
-├─ assets/
-│  ├─ play.html               # 可试玩的单文件 Web 预览
+├─ serve.cjs                  # 本地静态服务（含 wasm / json MIME）
+├─ 启动作品集.cmd             # 双击启动本地服务并打开作品集
+├─ demo/                      # build112 完整 Web 构建（77 文件 / 7.82 MB）
+│  ├─ index.html
+│  ├─ cocos-js/
+│  ├─ src/
+│  └─ assets/
+├─ assets/                    # 作品集截图
 │  ├─ shot_hero.png           # 首屏战场
 │  ├─ shot_mobilemap.png      # 移动端街区地图
 │  ├─ shot_streetmap.png      # 街区路网特写
